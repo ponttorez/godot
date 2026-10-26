@@ -16,3 +16,4 @@ The `4.8` branch is Godot 4.8-stable with the changes of the fork on top. The fo
 - `application/config/version_code`: the build number of the project. Exporters use it when the number of the preset is empty or 0: as the version code on Android, the bundle version on iOS, visionOS and macOS, and the fourth number of the version on Windows. The version and build number can be read in the exported game; Android warns about a code lower than the project's and above the Google Play limit.
 - `display/window/android/refresh_rate` (`System`/`Maximum`): requests the highest refresh rate of the display on Android, and Swappy paces frames for it.
 - The `DisplayServer.safe_area_changed` signal (Android, iOS): the safe area changed, e.g. after a rotation.
+- `MarginContainer.safe_area` (`None`/`Inside`/`Outside`): the margins take the safe area into account, keeping the content inside it or extending it under cutouts and system bars up to the screen edge. Android and iOS only.
