@@ -5,6 +5,7 @@ The `4.8` branch is Godot 4.8-stable with the changes of the fork on top. The fo
 ## Build
 
 - The build is named `boxe`, the builds of the CI too: the version is `4.8.stable.mono.boxe.<commit>`.
+- The .NET packages (`GodotSharp`, `Godot.NET.Sdk`, `Godot.SourceGenerators`) are versioned `4.8.0-boxe`, so NuGet doesn't mix them up with the official ones.
 - The CI of the fork runs only on demand.
 - The fork has no unit tests of its own: the CI runs the tests of Godot.
 - The math tests ignore the false divisions by zero (C4723) that the MSVC of the GitHub runners reports in `cubic_interpolate_in_time()`.
