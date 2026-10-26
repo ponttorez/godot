@@ -599,7 +599,7 @@ String EditorExportPlatform::get_official_debugsymbols_file_name(const String &p
 }
 
 String EditorExportPlatform::find_export_template(const String &p_template_file_name, String *r_err) const {
-	String current_version = GODOT_VERSION_FULL_CONFIG;
+	String current_version = GODOT_VERSION_TEMPLATES;
 	String template_path = EditorPaths::get_singleton()->get_export_templates_dir().path_join(current_version).path_join(p_template_file_name);
 
 	if (FileAccess::exists(template_path)) {
@@ -1172,7 +1172,7 @@ Dictionary EditorExportPlatform::get_internal_export_files(const Ref<EditorExpor
 						export_ok = true;
 					}
 				} else {
-					String current_version = GODOT_VERSION_FULL_CONFIG;
+					String current_version = GODOT_VERSION_TEMPLATES;
 					String template_path = EditorPaths::get_singleton()->get_export_templates_dir().path_join(current_version);
 					if (p_debug && p_preset->has("custom_template/debug") && p_preset->get("custom_template/debug") != "") {
 						template_path = p_preset->get("custom_template/debug").operator String().get_base_dir();
