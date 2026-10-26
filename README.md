@@ -6,3 +6,4 @@ The `4.8` branch is Godot 4.8-stable with the changes of the fork on top. The fo
 
 - The CI of the fork runs only on demand.
 - The fork has no unit tests of its own: the CI runs the tests of Godot.
+- The math tests ignore the false divisions by zero (C4723) that the MSVC of the GitHub runners reports in `cubic_interpolate_in_time()`.
