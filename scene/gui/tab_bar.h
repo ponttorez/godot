@@ -234,6 +234,7 @@ private:
 	void _update_scroll_button_highlight(const Point2 &p_pos);
 
 protected:
+	virtual Rect2 _get_built_in_focus_rect() const override;
 	virtual void gui_input(const Ref<InputEvent> &p_event) override;
 	virtual String get_tooltip(const Point2 &p_pos) const override;
 
