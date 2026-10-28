@@ -21,3 +21,7 @@ The `4.8` branch is Godot 4.8-stable with the changes of the fork on top. The fo
 - `display/window/android/refresh_rate` (`System`/`Maximum`): requests the highest refresh rate of the display on Android, and Swappy paces frames for it.
 - The `DisplayServer.safe_area_changed` signal (Android, iOS): the safe area changed, e.g. after a rotation.
 - `MarginContainer.safe_area` (`None`/`Inside`/`Outside`): the margins take the safe area into account, keeping the content inside it or extending it under cutouts and system bars up to the screen edge. Android and iOS only.
+
+## Interface, text and localization
+
+- `Control.interactable` (`Inherited`/`Disabled`/`Enabled`), `is_interactable_in_tree()`: blocks the input of a branch of controls without changing how it looks: no clicks, hover, focus, drag and drop, shortcuts or actions of assistive technologies; `Enabled` unblocks a descendant.

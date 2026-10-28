@@ -92,6 +92,7 @@ protected:
 
 	virtual void gui_input(const Ref<InputEvent> &p_event) override;
 	void _notification(int p_what);
+	virtual void _interactable_changed() override;
 	void _validate_property(PropertyInfo &p_property) const;
 	Size2 _fit_icon_size(const Size2 &p_size, int p_max_size) const;
 	static void _bind_methods();

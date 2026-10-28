@@ -135,6 +135,8 @@ private:
 	Rect2 _get_local_visible_rect() const;
 
 protected:
+	virtual void _interactable_changed() override;
+
 	Size2 get_minimum_size() const override;
 	Size2 get_desired_size() const override;
 	Size2 get_inner_combined_maximum_size() const override;
