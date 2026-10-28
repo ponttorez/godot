@@ -11,6 +11,10 @@ The `4.8` branch is Godot 4.8-stable with the changes of the fork on top. The fo
 - The fork has no unit tests of its own: the CI runs the tests of Godot.
 - The math tests ignore the false divisions by zero (C4723) that the MSVC of the GitHub runners reports in `cubic_interpolate_in_time()`.
 
+## Small changes
+
+- `Control.raycast_padding_left/top/right/bottom`, `get_raycast_rect()`: the input area is larger or smaller than the control without changing the layout; the editor outlines it on the selected control. It also limits the click mask of `TextureButton` and pads the title of a folded `FoldableContainer`.
+
 ## Mobile platforms and safe area
 
 - `application/config/version_code`: the build number of the project. Exporters use it when the number of the preset is empty or 0: as the version code on Android, the bundle version on iOS, visionOS and macOS, and the fourth number of the version on Windows. The version and build number can be read in the exported game; Android warns about a code lower than the project's and above the Google Play limit.
