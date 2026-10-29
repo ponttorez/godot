@@ -26,6 +26,7 @@ The `4.8` branch is Godot 4.8-stable with the changes of the fork on top. The fo
 ## Interface, text and localization
 
 - `Control.interactable` (`Inherited`/`Disabled`/`Enabled`), `is_interactable_in_tree()`: blocks the input of a branch of controls without changing how it looks: no clicks, hover, focus, drag and drop, shortcuts or actions of assistive technologies; `Enabled` unblocks a descendant.
+- `FontFile/SystemFont.outline_mode` (`Smooth`/`Pixel`), a font import option, `TextServer.font_set_outline_mode()`: `Pixel` grows the rasterized glyph by `outline_size` pixels in every direction, diagonals included, for crisp outlines of pixel fonts, shadow outlines too.
 - `Control.composite_enabled`, `composite_margin`, `composite_include_self`: a control and its children are drawn as a single image, like `CanvasGroup`, so transparency and the material apply to the whole; `clip_children` has no effect meanwhile. The children of groups no longer get the modulation twice. Nested composites, `CanvasGroup`s and `clip_children` nodes each draw into a buffer of their own (both renderers). In C++, `CanvasItem::set_drawing_canvas_item()` makes a node draw into another canvas item, and `get_own_canvas_item()` returns its own one.
 
 ## Changes that look different in existing projects
@@ -35,3 +36,4 @@ The `4.8` branch is Godot 4.8-stable with the changes of the fork on top. The fo
 ## Limitations
 
 - Each level of nested composites is a buffer the size of the render target and an extra pass.
+- Pixel outlines don't apply to MSDF fonts, nor to bitmap fonts (BMFont and image fonts), which have no outlines.
