@@ -27,11 +27,13 @@ The `4.8` branch is Godot 4.8-stable with the changes of the fork on top. The fo
 
 - `Control.interactable` (`Inherited`/`Disabled`/`Enabled`), `is_interactable_in_tree()`: blocks the input of a branch of controls without changing how it looks: no clicks, hover, focus, drag and drop, shortcuts or actions of assistive technologies; `Enabled` unblocks a descendant.
 - `FontFile/SystemFont.outline_mode` (`Smooth`/`Pixel`), a font import option, `TextServer.font_set_outline_mode()`: `Pixel` grows the rasterized glyph by `outline_size` pixels in every direction, diagonals included, for crisp outlines of pixel fonts, shadow outlines too.
+- `FontVariation.spacing_left/right`: space at the start and end of every line; `spacing_glyph` only goes between the elements of a line, inline images included.
 - `Control.composite_enabled`, `composite_margin`, `composite_include_self`: a control and its children are drawn as a single image, like `CanvasGroup`, so transparency and the material apply to the whole; `clip_children` has no effect meanwhile. The children of groups no longer get the modulation twice. Nested composites, `CanvasGroup`s and `clip_children` nodes each draw into a buffer of their own (both renderers). In C++, `CanvasItem::set_drawing_canvas_item()` makes a node draw into another canvas item, and `get_own_canvas_item()` returns its own one.
 
 ## Changes that look different in existing projects
 
 - A `CanvasGroup` and its parents modulate its children once: an alpha of 0.5 used to look like 0.25.
+- `spacing_glyph` of fonts is no longer added after the last glyph of a line, so letter-spaced text is narrower by that amount.
 
 ## Limitations
 
