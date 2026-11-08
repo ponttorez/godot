@@ -29,6 +29,7 @@ The `4.8` branch is Godot 4.8-stable with the changes of the fork on top. The fo
 - `FontFile/SystemFont.outline_mode` (`Smooth`/`Pixel`), a font import option, `TextServer.font_set_outline_mode()`: `Pixel` grows the rasterized glyph by `outline_size` pixels in every direction, diagonals included, for crisp outlines of pixel fonts, shadow outlines too.
 - `FontVariation.spacing_left/right`: space at the start and end of every line; `spacing_glyph` only goes between the elements of a line, inline images included.
 - `Control.composite_enabled`, `composite_margin`, `composite_include_self`: a control and its children are drawn as a single image, like `CanvasGroup`, so transparency and the material apply to the whole; `clip_children` has no effect meanwhile. The children of groups no longer get the modulation twice. Nested composites, `CanvasGroup`s and `clip_children` nodes each draw into a buffer of their own (both renderers). In C++, `CanvasItem::set_drawing_canvas_item()` makes a node draw into another canvas item, and `get_own_canvas_item()` returns its own one.
+- `BBCodeParser`: the tag parsing of `RichTextLabel` moved to a shared class.
 
 ## Changes that look different in existing projects
 
