@@ -32,6 +32,7 @@ The `4.8` branch is Godot 4.8-stable with the changes of the fork on top. The fo
 - `BBCodeParser`: the tag parsing of `RichTextLabel` moved to a shared class.
 - `bbcode_enabled` on `Label`, `Button`, `LinkButton`, `TabBar`, `PopupMenu`, `MenuBar`, `ItemList`, `Tree` and the `FoldableContainer` title; `tooltip_/title_/dialog_bbcode_enabled`; the `[spacer]` tag. The tags of `RichTextLabel` except tables, links and hints with `[url]` / `[hint]`; bold and italics are synthesized from the regular font when not set.
 - `Label` draws the shadows of all lines, then their outlines, then the glyphs, so the outline of a line doesn't cover its neighbors.
+- BBCode effects in these controls: `[wave]`, `[shake]`, `[pulse]`, `[rainbow]`, `[tornado]`, `[fade]`, custom ones through `custom_effects`; `CharFXTransform.appear_time` for typing text letter by letter. Redrawn every frame only while effects are on screen.
 
 ## Changes that look different in existing projects
 
@@ -42,4 +43,5 @@ The `4.8` branch is Godot 4.8-stable with the changes of the fork on top. The fo
 ## Limitations
 
 - Each level of nested composites is a buffer the size of the render target and an extra pass.
+- Text with effects is redrawn every frame while it's visible.
 - Pixel outlines don't apply to MSDF fonts, nor to bitmap fonts (BMFont and image fonts), which have no outlines.
