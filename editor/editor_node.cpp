@@ -8835,6 +8835,10 @@ EditorNode::EditorNode() {
 		Ref<EditorInspectorPluginAudioStreamWAV> plugin;
 		plugin.instantiate();
 		EditorInspector::add_inspector_plugin(plugin);
+
+		Ref<EditorInspectorPluginAudioStreamMeta> meta_plugin;
+		meta_plugin.instantiate();
+		EditorInspector::add_inspector_plugin(meta_plugin);
 	}
 
 	editor_selection = memnew(EditorSelection);

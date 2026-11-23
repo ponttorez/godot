@@ -35,6 +35,7 @@
 #include "editor/editor_string_names.h"
 #include "editor/settings/editor_settings.h"
 #include "editor/themes/editor_scale.h"
+#include "scene/resources/audio/audio_stream_polyphonic.h"
 #include "scene/resources/audio/audio_stream_wav.h"
 #include "servers/rendering/rendering_server.h"
 
@@ -51,7 +52,11 @@ void AudioStreamEditor::_notification(int p_what) {
 			_current_label->add_theme_font_override(SceneStringName(font), font);
 			_duration_label->add_theme_font_override(SceneStringName(font), font);
 
-			_play_button->set_button_icon(get_editor_theme_icon(SNAME("MainPlay")));
+			if (_player->is_playing()) {
+				_play_button->set_button_icon(get_editor_theme_icon(_compact ? SNAME("Stop") : SNAME("Pause")));
+			} else {
+				_play_button->set_button_icon(get_editor_theme_icon(SNAME("MainPlay")));
+			}
 			_stop_button->set_button_icon(get_editor_theme_icon(SNAME("Stop")));
 			_preview->set_color(get_theme_color(SNAME("dark_color_2"), EditorStringName(Editor)));
 
@@ -124,6 +129,18 @@ void AudioStreamEditor::_stream_changed() {
 }
 
 void AudioStreamEditor::_play() {
+	if (_compact) {
+		// A new playback each time, instead of resuming one.
+		if (_player->is_playing()) {
+			_stop();
+		} else {
+			_player->play();
+			_play_button->set_button_icon(get_editor_theme_icon(SNAME("Stop")));
+			set_process(true);
+		}
+		return;
+	}
+
 	if (_player->is_playing()) {
 		_pausing = true;
 		_player->stop();
@@ -219,6 +236,15 @@ void AudioStreamEditor::set_stream(const Ref<AudioStream> &p_stream) {
 	_player->set_stream(stream);
 	_current = 0;
 
+	// Meta streams pick what they play each time, so they have no waveform or position to show. Each playback goes
+	// through the logic of the stream, e.g. the random stream, pitch and volume of AudioStreamRandomizer.
+	_compact = stream->is_meta_stream();
+	_preview->set_visible(!_compact);
+	_stop_button->set_visible(!_compact); // The play button stops.
+	_current_label->set_visible(!_compact);
+	_duration_label->set_visible(!_compact);
+	set_custom_minimum_size(_compact ? Size2() : Size2(1, 100) * EDSCALE);
+
 	const double length = stream->get_length();
 
 	if (length > 0.0) {
@@ -293,4 +319,12 @@ void EditorInspectorPluginAudioStream::parse_begin(Object *p_object) {
 
 bool EditorInspectorPluginAudioStreamWAV::can_handle(Object *p_object) {
 	return Object::cast_to<AudioStreamWAV>(p_object) != nullptr;
+}
+
+// EditorInspectorPluginAudioStreamMeta
+
+bool EditorInspectorPluginAudioStreamMeta::can_handle(Object *p_object) {
+	// AudioStreamPolyphonic is silent until a script pushes its audio.
+	const AudioStream *stream = Object::cast_to<AudioStream>(p_object);
+	return stream != nullptr && stream->is_meta_stream() && !Object::cast_to<AudioStreamPolyphonic>(p_object);
 }

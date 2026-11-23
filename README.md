@@ -13,6 +13,7 @@ The `4.8` branch is Godot 4.8-stable with the changes of the fork on top. The fo
 
 ## Small changes
 
+- The inspector plays meta streams, like `AudioStreamRandomizer` and `AudioStreamPlaylist`, with play and stop buttons; each playback goes through the logic of the stream, e.g. the random pitch and volume.
 - `Control.raycast_padding_left/top/right/bottom`, `get_raycast_rect()`: the input area is larger or smaller than the control without changing the layout; the editor outlines it on the selected control. It also limits the click mask of `TextureButton` and pads the title of a folded `FoldableContainer`.
 - `AudioStreamRandomizer.random_pitch_semitones_min/max`, `random_volume_offset_db_min/max`: asymmetric ranges of pitch and volume. The old properties are deprecated and load as a range.
 - `Control.get_focus_rect()` / `_get_focus_rect()` and `get_visible_focus_rect()`: the part of a control that has the focus (tab, row, cell, menu item), clipped by its parents; `PopupMenu.get_focused_item_rect()`. For a custom focus cursor.

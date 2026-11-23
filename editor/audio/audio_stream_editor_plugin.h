@@ -54,6 +54,8 @@ class AudioStreamEditor : public ColorRect {
 	float _current = 0;
 	bool _dragging = false;
 	bool _pausing = false;
+	// Only plays and stops meta streams, like AudioStreamRandomizer, which pick what they play.
+	bool _compact = false;
 
 protected:
 	void _notification(int p_what);
@@ -82,6 +84,13 @@ public:
 
 class EditorInspectorPluginAudioStreamWAV : public EditorInspectorPluginAudioStream {
 	GDCLASS(EditorInspectorPluginAudioStreamWAV, EditorInspectorPluginAudioStream);
+
+public:
+	virtual bool can_handle(Object *p_object) override;
+};
+
+class EditorInspectorPluginAudioStreamMeta : public EditorInspectorPluginAudioStream {
+	GDCLASS(EditorInspectorPluginAudioStreamMeta, EditorInspectorPluginAudioStream);
 
 public:
 	virtual bool can_handle(Object *p_object) override;
