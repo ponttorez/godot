@@ -31,11 +31,13 @@ The `4.8` branch is Godot 4.8-stable with the changes of the fork on top. The fo
 - `Control.composite_enabled`, `composite_margin`, `composite_include_self`: a control and its children are drawn as a single image, like `CanvasGroup`, so transparency and the material apply to the whole; `clip_children` has no effect meanwhile. The children of groups no longer get the modulation twice. Nested composites, `CanvasGroup`s and `clip_children` nodes each draw into a buffer of their own (both renderers). In C++, `CanvasItem::set_drawing_canvas_item()` makes a node draw into another canvas item, and `get_own_canvas_item()` returns its own one.
 - `BBCodeParser`: the tag parsing of `RichTextLabel` moved to a shared class.
 - `bbcode_enabled` on `Label`, `Button`, `LinkButton`, `TabBar`, `PopupMenu`, `MenuBar`, `ItemList`, `Tree` and the `FoldableContainer` title; `tooltip_/title_/dialog_bbcode_enabled`; the `[spacer]` tag. The tags of `RichTextLabel` except tables, links and hints with `[url]` / `[hint]`; bold and italics are synthesized from the regular font when not set.
+- `Label` draws the shadows of all lines, then their outlines, then the glyphs, so the outline of a line doesn't cover its neighbors.
 
 ## Changes that look different in existing projects
 
 - A `CanvasGroup` and its parents modulate its children once: an alpha of 0.5 used to look like 0.25.
 - `spacing_glyph` of fonts is no longer added after the last glyph of a line, so letter-spaced text is narrower by that amount.
+- The outlines of a `Label` line are drawn after the shadows of all lines and the glyphs after all outlines, instead of line by line.
 
 ## Limitations
 
