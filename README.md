@@ -33,6 +33,7 @@ The `4.8` branch is Godot 4.8-stable with the changes of the fork on top. The fo
 - `bbcode_enabled` on `Label`, `Button`, `LinkButton`, `TabBar`, `PopupMenu`, `MenuBar`, `ItemList`, `Tree` and the `FoldableContainer` title; `tooltip_/title_/dialog_bbcode_enabled`; the `[spacer]` tag. The tags of `RichTextLabel` except tables, links and hints with `[url]` / `[hint]`; bold and italics are synthesized from the regular font when not set.
 - `Label` draws the shadows of all lines, then their outlines, then the glyphs, so the outline of a line doesn't cover its neighbors.
 - BBCode effects in these controls: `[wave]`, `[shake]`, `[pulse]`, `[rainbow]`, `[tornado]`, `[fade]`, custom ones through `custom_effects`; `CharFXTransform.appear_time` for typing text letter by letter. Redrawn every frame only while effects are on screen.
+- `text_arguments` on text nodes (`tooltip_text_arguments`, `title_text_arguments`, arguments of items and tabs): `{name}` and plural forms `{n|form|form|form}` by the rules of the locale; `TranslationServer.format_arguments()`.
 
 ## Changes that look different in existing projects
 
